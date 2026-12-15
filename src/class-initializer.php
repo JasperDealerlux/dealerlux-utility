@@ -17,6 +17,11 @@ use DealerluxUtils\Assets\Posts_Asset_Loader;
 use DealerluxUtils\Shortcodes\Forms\Client_Forms_Shortcode;
 use DealerluxUtils\Shortcodes\Forms\Client_Form_Selector_Shortcode;
 
+/**
+ * Import Block Classes
+ */
+use DealerluxUtils\Blocks\Block_Visibility;
+
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
@@ -79,6 +84,7 @@ class Initializer {
 		$this->initialize_assets();
 		$this->initialize_registries();
 		$this->initialize_modules();
+		$this->initialize_blocks();
 		$this->initialize_shortcodes();
 		$this->initialize_pages();
 		$this->initialize_cli_commands();
@@ -138,6 +144,18 @@ class Initializer {
 	private function initialize_shortcodes() {
 		Client_Forms_Shortcode::register();
 		Client_Form_Selector_Shortcode::register();
+	}
+
+	/**
+	 * Initialize Gutenberg block extensions.
+	 *
+	 * Registers reusable block functionality, custom attributes,
+	 * editor controls, and conditional rendering behavior.
+	 *
+	 * @return void
+	 */
+	private function initialize_blocks() {
+		Block_Visibility::register();
 	}
 
 	/**

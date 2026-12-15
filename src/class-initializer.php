@@ -22,6 +22,11 @@ use DealerluxUtils\Shortcodes\Forms\Client_Form_Selector_Shortcode;
  */
 use DealerluxUtils\Blocks\Block_Visibility;
 
+/**
+ * Import Duplicate Nav Menu Class
+ */
+use DealerluxUtils\Modules\Nav_Menu_Duplicator\Nav_Menu_Duplicator;
+
 if ( ! defined( 'WPINC' ) ) {
 	die;
 }
@@ -113,6 +118,7 @@ class Initializer {
 	 */
 	private function initialize_modules() {
 		Client_Switcher::register();
+		Nav_Menu_Duplicator::register();
 	}
 
     /**

@@ -1,0 +1,812 @@
+/* #region Navigation: Quick Contact Modal */
+
+/**
+ * ==========================================================================
+ * NAVIGATION: QUICK CONTACT MODAL
+ * ==========================================================================
+ *
+ * Responsive contact modal integrated into the main navigation.
+ *
+ * Components:
+ * 01. Configuration
+ * 02. Navigation Toggle
+ * 03. Modal Dialog & Backdrop
+ * 04. Modal Header
+ * 05. Close Button
+ * 06. Phone Number
+ * 07. Modal Body
+ * 08. Contact Form
+ * 09. Modal Footer
+ * 10. Responsive Layout
+ * 11. Accessibility
+ *
+ * Dependencies:
+ * - Native HTML Dialog API.
+ * - SSS Contact Form Shortcode.
+ * - Navigation Quick Contact Modal JavaScript.
+ * - Font Awesome Icons.
+ *
+ * Namespace: .sss-nav-contact
+ *
+ * ==========================================================================
+ */
+
+
+    /* --------------------------------------------------------------------------
+    * 01. Configuration
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact__dialog {
+        --contact-primary: #861616;
+        --contact-primary-hover: #681010;
+        --contact-text: #292929;
+        --contact-muted: #6b6b6b;
+        --contact-border: #dedede;
+        --contact-background: #ffffff;
+        --contact-field-background: #f8f8f8;
+
+        --contact-radius: 14px;
+        --contact-field-radius: 6px;
+        --contact-width: 860px;
+        --contact-spacing: 32px;
+        --contact-field-height: 44px;
+    }
+
+    .nav-item:has(.sss-nav-contact) .custom-slot, 
+    .nav-item:has(.sss-nav-contact) .sss-nav-contact {
+        height: 100%;
+    }
+
+    .sss-nav-contact__dialog .form-section {
+      padding-inline: 15px;
+    }
+
+    .sss-nav-contact__dialog p {
+      padding: 0;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 02. Navigation Toggle
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact {
+        display: flex;
+        align-items: center;
+    }
+
+    .sss-nav-contact__toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        appearance: none;
+        background: transparent;
+        border: 0;
+        color: inherit;
+        font-family: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .sss-nav-contact__toggle i {
+        font-size: 0.85em;
+    }
+
+    .sss-nav-contact__toggle:hover {
+        opacity: 0.85;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 03. Modal Dialog & Backdrop
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact__dialog {
+        position: fixed;
+        inset: 0;
+
+        width: min(var(--contact-width), calc(100% - 32px));
+        height: fit-content;
+
+        max-width: none;
+        max-height: calc(100vh - 48px);
+        max-height: calc(100dvh - 48px);
+
+        margin: auto;
+        padding: 0;
+
+        background: var(--contact-background);
+        color: var(--contact-text);
+
+        border: 0;
+        border-radius: var(--contact-radius);
+
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        box-sizing: border-box;
+        font-family: inherit;
+        text-align: left;
+    }
+
+    /* Prevent other display rules from exposing the closed dialog. */
+
+    .sss-nav-contact__dialog:not([open]) {
+        display: none;
+    }
+
+    .sss-nav-contact__dialog[open] {
+        display: block;
+        animation: sss-nav-contact-modal-in 0.2s ease-out;
+    }
+
+    .sss-nav-contact__container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Native modal backdrop. */
+
+    .sss-nav-contact__dialog::backdrop {
+        background: rgba(20, 20, 20, 0.68);
+        backdrop-filter: blur(3px);
+    }
+
+    /* Prevent background page scrolling while the modal is open. */
+
+    html:has(.sss-nav-contact__dialog[open]) {
+        overflow: hidden;
+    }
+
+    /* Modal entrance animation. */
+
+    @keyframes sss-nav-contact-modal-in {
+        from {
+            opacity: 0;
+            transform: translateY(12px) scale(0.985);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 04. Modal Header
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact__header {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+
+        padding: var(--contact-spacing);
+        padding-right: 72px;
+
+        background: var(--contact-primary);
+        color: #ffffff;
+    }
+
+    .sss-nav-contact__eyebrow {
+        display: block;
+
+        color: rgba(255, 255, 255, 0.8);
+
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .sss-nav-contact__header .sss-nav-contact__title {
+        margin: 0;
+        padding: 0;
+
+        color: #ffffff;
+
+        font-family: inherit;
+        font-size: clamp(24px, 4vw, 34px);
+        font-weight: 700;
+        line-height: 1.2;
+        text-transform: none;
+    }
+
+    .sss-nav-contact__header .sss-nav-contact__description {
+        max-width: 560px;
+
+        margin: 0;
+        padding: 0;
+
+        color: rgba(255, 255, 255, 0.9);
+
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 05. Close Button
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact__close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 36px;
+        height: 36px;
+        padding: 0;
+
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+
+        transition: background-color 0.2s ease;
+    }
+
+    .sss-nav-contact__close:hover {
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 06. Phone Number
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact__header .sss-nav-contact__phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        margin-top: 4px;
+        padding: 10px 16px;
+
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: var(--contact-field-radius);
+
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-decoration: none;
+
+        transition: background-color 0.2s ease;
+    }
+
+    .sss-nav-contact__header .sss-nav-contact__phone:hover {
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .sss-nav-contact__phone i {
+        font-size: 16px;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 07. Modal Body
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact__body {
+        padding: var(--contact-spacing);
+
+        background: var(--contact-background);
+    }
+
+    .sss-nav-contact__intro {
+        margin-bottom: 24px;
+    }
+
+    .sss-nav-contact__intro .sss-nav-contact__form-title {
+        margin: 0 0 8px;
+        padding: 0;
+
+        color: var(--contact-text);
+
+        font-family: inherit;
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-transform: none;
+    }
+
+    .sss-nav-contact__intro .sss-nav-contact__form-description {
+        margin: 0;
+
+        color: var(--contact-muted);
+
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 08. Contact Form
+    * --------------------------------------------------------------------------
+    *
+    * Overrides apply exclusively to the SSS contact form
+    * embedded inside the navigation contact modal.
+    */
+
+    /* Form wrapper reset. */
+
+    .sss-nav-contact__dialog .sss-nav-contact__form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sss-nav-contact__form .sss-form-wrapper {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+        padding: 0;
+
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+
+        box-sizing: border-box;
+    }
+
+    .sss-nav-contact__form form {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Form section headings. */
+
+    .sss-nav-contact__form :is(h2, h3, h4, h5, legend) {
+        margin: 0 0 16px;
+
+        color: var(--contact-text);
+
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+        text-transform: none;
+    }
+
+    /* Form group spacing. */
+
+    .sss-nav-contact__form :is(.form-group, .form-field) {
+        margin-bottom: 16px;
+    }
+
+    /* Field labels. */
+
+    .sss-nav-contact__form label {
+        margin-bottom: 6px;
+
+        color: var(--contact-text);
+
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    /* Text inputs, select fields and textarea. */
+
+    .sss-nav-contact__form :is(
+        input:not(
+            [type="checkbox"],
+            [type="radio"],
+            [type="hidden"],
+            [type="submit"],
+            [type="button"],
+            [type="reset"],
+            [type="file"],
+            [type="image"],
+            [type="range"],
+            [type="color"]
+        ),
+        select,
+        textarea
+    ) {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: var(--contact-field-height);
+
+        padding: 10px 14px;
+
+        background: var(--contact-field-background);
+        color: var(--contact-text);
+
+        border: 1px solid var(--contact-border);
+        border-radius: var(--contact-field-radius);
+
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.5;
+
+        box-shadow: none;
+        box-sizing: border-box;
+
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            background-color 0.2s ease;
+    }
+
+    /* Input placeholder text. */
+
+    .sss-nav-contact__form :is(input, textarea)::placeholder {
+        color: #999999;
+        opacity: 1;
+    }
+
+    /* Field focus state. */
+
+    .sss-nav-contact__form :is(input, select, textarea):focus {
+        outline: 2px solid transparent;
+
+        border-color: var(--contact-primary);
+        background: #ffffff;
+
+        box-shadow: 0 0 0 3px rgba(134, 22, 22, 0.1);
+    }
+
+    /* Message textarea. */
+
+    .sss-nav-contact__form textarea {
+        min-height: 110px;
+        height: auto;
+        resize: vertical;
+    }
+
+    /* Radio buttons and checkboxes. */
+
+    .sss-nav-contact__form :is(
+        input[type="radio"],
+        input[type="checkbox"]
+    ) {
+        accent-color: var(--contact-primary);
+    }
+
+    .sss-nav-contact__form :is(
+        .form-check-label,
+        label:has(input[type="radio"]),
+        label:has(input[type="checkbox"])
+    ) {
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    /* Radio and checkbox group spacing. */
+
+    .sss-nav-contact__form .form-check {
+        margin-bottom: 8px;
+    }
+
+    /* Prevent Bootstrap columns from overflowing. */
+
+    .sss-nav-contact__form :is(.row, .form-row)
+    > :is([class^="col-"], [class*=" col-"]) {
+        min-width: 0;
+    }
+
+    /**
+    * Two-column layout for Bootstrap rows containing
+    * six or more fields within the same row.
+    */
+
+    .sss-nav-contact__form :is(.row, .form-row):has(> :nth-child(6))
+    > :is(
+        .col-4,
+        .col-sm-4,
+        .col-md-4,
+        .col-lg-4,
+        .col-xl-4
+    ) {
+        flex: 0 0 50%;
+        width: 50%;
+        max-width: 50%;
+    }
+
+    /* Submit button. */
+
+    .sss-nav-contact__form :is(
+        button[type="submit"],
+        input[type="submit"]
+    ) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        min-height: 46px;
+
+        margin-top: 12px;
+        padding: 12px 20px;
+
+        background: var(--contact-primary);
+        color: #ffffff;
+
+        border: 1px solid var(--contact-primary);
+        border-radius: var(--contact-field-radius);
+
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .sss-nav-contact__form :is(
+        button[type="submit"],
+        input[type="submit"]
+    ):hover {
+        background: var(--contact-primary-hover);
+        border-color: var(--contact-primary-hover);
+        color: #ffffff;
+    }
+
+    .sss-nav-contact__form :is(
+        button[type="submit"],
+        input[type="submit"]
+    ):disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 09. Modal Footer
+    * -------------------------------------------------------------------------- */
+
+    .sss-nav-contact__footer {
+        padding: 18px var(--contact-spacing);
+
+        background: #f8f8f8;
+
+        border-top: 1px solid var(--contact-border);
+
+        text-align: center;
+    }
+
+    .sss-nav-contact__footer .sss-nav-contact__link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        color: var(--contact-primary);
+
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .sss-nav-contact__footer .sss-nav-contact__link:hover {
+        color: var(--contact-primary-hover);
+        text-decoration: underline;
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 10. Responsive Layout
+    * -------------------------------------------------------------------------- */
+
+    /* Tablet and mobile navigation. */
+
+    @media (max-width: 991.98px) {
+
+        .sss-nav-contact {
+            width: 100%;
+        }
+
+        .sss-nav-contact__toggle {
+            justify-content: space-between;
+            width: 100%;
+        }
+
+    }
+
+    /* Small tablets. */
+
+    @media (max-width: 767.98px) {
+
+        .sss-nav-contact__dialog {
+            --contact-spacing: 24px;
+        }
+
+        .sss-nav-contact__form :is(.row, .form-row)
+        > :is(
+            .col-4,
+            .col-sm-4,
+            .col-md-4,
+            .col-lg-4,
+            .col-xl-4
+        ) {
+            flex: 0 0 50%;
+            width: 50%;
+            max-width: 50%;
+        }
+
+    }
+
+    /* Mobile devices. */
+
+    @media (max-width: 575.98px) {
+
+        .sss-nav-contact__dialog {
+            --contact-spacing: 20px;
+            --contact-radius: 10px;
+
+            width: calc(100% - 20px);
+
+            max-height: calc(100vh - 20px);
+            max-height: calc(100dvh - 20px);
+        }
+
+        .sss-nav-contact__header {
+            padding-right: 52px;
+        }
+
+        .sss-nav-contact__close {
+            top: 12px;
+            right: 12px;
+        }
+
+        .sss-nav-contact__header .sss-nav-contact__phone {
+            font-size: 17px;
+        }
+
+        .sss-nav-contact__form :is(.row, .form-row)
+        > :is(
+            .col-4,
+            .col-sm-4,
+            .col-md-4,
+            .col-lg-4,
+            .col-xl-4,
+            .col-6,
+            .col-sm-6,
+            .col-md-6,
+            .col-lg-6,
+            .col-xl-6
+        ),
+        .sss-nav-contact__form :is(.row, .form-row):has(> :nth-child(6))
+        > :is(
+            .col-4,
+            .col-sm-4,
+            .col-md-4,
+            .col-lg-4,
+            .col-xl-4
+        ) {
+            flex: 0 0 100%;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Prevent automatic input zoom on iOS devices. */
+
+        .sss-nav-contact__form :is(input, select, textarea) {
+            font-size: 16px;
+        }
+
+    }
+
+
+    /* --------------------------------------------------------------------------
+    * 11. Accessibility
+    * -------------------------------------------------------------------------- */
+
+    /* Visible keyboard focus indicators. */
+
+    .sss-nav-contact__toggle:focus-visible,
+    .sss-nav-contact__close:focus-visible,
+    .sss-nav-contact__phone:focus-visible,
+    .sss-nav-contact__link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
+    /* Respect reduced-motion preferences. */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .sss-nav-contact__dialog[open] {
+            animation: none;
+        }
+
+        .sss-nav-contact__dialog *,
+        .sss-nav-contact__toggle {
+            transition: none;
+        }
+
+    }
+
+
+/**
+ * ==========================================================================
+ * END: NAVIGATION QUICK CONTACT MODAL
+ * ==========================================================================
+ */
+
+/* #endregion Navigation: Quick Contact Modal */
+
+
+
+
+/* #region Navigation: Submenu Viewport Overflow */
+
+/**
+ * ==========================================================================
+ * START: NAVIGATION SUBMENU VIEWPORT OVERFLOW
+ * ==========================================================================
+ *
+ * Prevents dropdown menus and nested submenus from extending beyond
+ * the viewport. Dynamically adjusts horizontal positioning and allows
+ * nested submenus to open toward the left when necessary.
+ *
+ * Desktop only: 1200px and above.
+ */
+
+  @media (min-width: 1200px) {
+
+    #menu-main-menu .dropdown-menu.submenu.opens-left {
+        left: auto;
+        right: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    #menu-main-menu .dropdown-menu.viewport-adjusted {
+        translate: var(--submenu-offset-x, 0px) 0;
+    }
+
+    #sss-header .dropdown-menu {
+      min-width: 200px;
+    }
+
+  }
+
+  @media (max-width: 1199px) {
+    #sss-header .nav-link {
+      padding-inline: 15px !important;
+    }
+  }
+
+/**
+ * ==========================================================================
+ * END: NAVIGATION SUBMENU VIEWPORT OVERFLOW
+ * ==========================================================================
+ */
+
+/* #endregion Navigation: Submenu Viewport Overflow */

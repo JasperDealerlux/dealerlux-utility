@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Business Hours — Status Indicators
+   ========================================================================== */
+
+.sss-quick-info.business-hours {
+    --business-hours-closed-color: #dc2626;
+    --business-hours-modified-color: #b45309;
+    --business-hours-icon-size: 16px;
+    --business-hours-icon-gap: 10px;
+}
+
+#footer-container .sss-quick-info.business-hours .hours-set,
+.sss-quick-info.business-hours .hours-set {
+	justify-content: flex-start;
+}
+
+/* Status icon */
+.sss-quick-info.business-hours .business-hours-status-icon {
+    font-size: var(--business-hours-icon-size);
+    margin-inline-end: var(--business-hours-icon-gap);
+}
+
+#footer-container .sss-quick-info.business-hours .range,
+.sss-quick-info.business-hours .range {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+	justify-content: space-between;
+}
+
+/* Holiday closure */
+.sss-quick-info.business-hours .hours-set.is-holiday-closed .key,
+.sss-quick-info.business-hours .hours-set.is-holiday-closed .value {
+    color: var(--business-hours-closed-color);
+}
+
+/* Modified holiday operating hours */
+.sss-quick-info.business-hours .hours-set.is-modified-hours .key,
+.sss-quick-info.business-hours .hours-set.is-modified-hours .value {
+    color: var(--business-hours-modified-color);
+}
+
+/* Business hours entry */
+#footer-container .sss-quick-info.business-hours .hours-set .range > .key,
+.sss-quick-info.business-hours .hours-set .range > .key,
+#footer-container .sss-quick-info.business-hours .hours-set .range > .value,
+.sss-quick-info.business-hours .hours-set .range > .value {
+	margin-left: 0;
+}
+
+/* Hide status icon */
+#footer-container .sss-quick-info.business-hours .hide-status-icon .business-hours-status-icon,
+.sss-quick-info.business-hours .hide-status-icon .business-hours-status-icon {
+	opacity: 0;
+}
